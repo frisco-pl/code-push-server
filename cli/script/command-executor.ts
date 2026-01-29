@@ -1348,7 +1348,8 @@ export const releaseReact = (command: cli.IReleaseReactCommand): Promise<void> =
           entryFile,
           outputFolder,
           platform,
-          command.sourcemapOutput
+          command.sourcemapOutput,
+          command.extraBundlerOption
         )
       )
       .then(async () => {
@@ -1439,7 +1440,8 @@ export const runReactNativeBundleCommand = (
   entryFile: string,
   outputFolder: string,
   platform: string,
-  sourcemapOutput: string
+  sourcemapOutput: string,
+  extraBundlerOption?: string
 ): Promise<void> => {
   const reactNativeBundleArgs: string[] = [];
   const envNodeArgs: string = process.env.CODE_PUSH_NODE_ARGS;
@@ -1467,6 +1469,12 @@ export const runReactNativeBundleCommand = (
 
   if (sourcemapOutput) {
     reactNativeBundleArgs.push("--sourcemap-output", sourcemapOutput);
+  }
+
+  if (extraBundlerOption) {
+    // Split the option string to handle multiple options (e.g., "--reset-cache" or "--reset-cache --no-minify")
+    const options = extraBundlerOption.trim().split(/\s+/);
+    Array.prototype.push.apply(reactNativeBundleArgs, options);
   }
 
   log(chalk.cyan('Running "react-native bundle" command:\n'));

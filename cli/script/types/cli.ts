@@ -201,6 +201,7 @@ export interface IReleaseReactCommand extends IReleaseBaseCommand {
   config?: string;
   useHermes?: boolean;
   extraHermesFlags?: string[];
+  extraBundlerOption?: string;
   podFile?: string;
   xcodeProjectFile?: string;
   xcodeTargetName?: string;
